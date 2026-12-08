@@ -1,0 +1,22 @@
+/* Tambahan toko + fallback foto. Dimuat otomatis oleh includes/shop.php (tidak menimpa style.css) */
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:120px;background:linear-gradient(135deg,#e9f0e4,#e9f0e4);font-size:2.6rem;color:#1f4a31}
+.ph::after{content:"Foto segera hadir";font-size:.72rem;letter-spacing:.04em;color:#6f6f66;font-family:inherit}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.cart-badge{background:#c0392b;color:#fff;border-radius:99px;padding:0 7px;font-size:.75rem;margin-left:2px}
+.shop{max-width:1000px;margin:0 auto}.shop h1{margin:.2em 0 .6em}
+.shop .panel{background:#fff;border:1px solid #e8e2d3;border-radius:14px;padding:18px;margin-bottom:16px}
+.shop .co-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+@media(max-width:800px){.shop .co-grid{grid-template-columns:1fr}}
+.shop form.fm{display:grid;gap:12px}.shop label{display:block;font-size:.85rem;color:#6f6f66;margin-bottom:3px}
+.shop input,.shop select,.shop textarea{width:100%;padding:10px 12px;border:1px solid #e8e2d3;border-radius:10px;font:inherit;background:#fff}
+.shop input:focus,.shop select:focus,.shop textarea:focus{outline:2px solid #2f6b4755;border-color:#2f6b47}
+.shop .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.shop .two{grid-template-columns:1fr}}
+.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid #ece6d6}.cart-line:last-child{border:0}
+.cl-img{width:76px;height:76px;border-radius:10px;overflow:hidden;background:#e9f0e4;display:block}.cl-img .ph{min-height:0;font-size:1.6rem}.cl-img .ph::after{display:none}
+.cl-side{text-align:right}.qty-form{display:flex;gap:6px;margin-top:8px}.qty-form input{width:84px;padding:6px 8px}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0}.sum-row.total{font-size:1.2rem;font-weight:700;border-top:1px solid #ece6d6;margin-top:6px;padding-top:12px}
+.pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:99px}.pill.warn{background:#fff0cc;color:#8a5b00}.pill.ok{background:#dff3e4;color:#1d6b34}.pill.new{background:#fadcd8;color:#a1281c}
+.shop-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin:12px 0}.shop-steps div{padding:9px 6px;border-radius:10px;text-align:center;background:#eee;font-size:.82rem}.shop-steps .done{background:#dff3e4;color:#1d6b34}.shop-steps .cur{background:#fff0cc;color:#8a5b00;font-weight:700}
+.shop .empty{text-align:center;padding:40px 16px}.shop .ok-banner{background:#e9f0e4;border:1px solid #2f6b47;border-radius:12px;padding:14px;margin-bottom:16px}
+.shop .auth{max-width:440px;margin:24px auto}.shop .qty-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.shop .qty-add input{width:90px}
+.shop table{width:100%;border-collapse:collapse;font-size:.9rem}.shop th,.shop td{padding:8px 10px;border-bottom:1px solid #ece6d6;text-align:left;vertical-align:top}.shop th{background:#e9f0e4;color:#1f4a31}.shop .tw{overflow-x:auto}
