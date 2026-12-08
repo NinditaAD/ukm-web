@@ -20,3 +20,12 @@
 .shop .empty{text-align:center;padding:40px 16px}.shop .ok-banner{background:#e9f0e4;border:1px solid #2f6b47;border-radius:12px;padding:14px;margin-bottom:16px}
 .shop .auth{max-width:440px;margin:24px auto}.shop .qty-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.shop .qty-add input{width:90px}
 .shop table{width:100%;border-collapse:collapse;font-size:.9rem}.shop th,.shop td{padding:8px 10px;border-bottom:1px solid #ece6d6;text-align:left;vertical-align:top}.shop th{background:#e9f0e4;color:#1f4a31}.shop .tw{overflow-x:auto}
+
+/* Rapikan grid katalog 4 kolom & tinggi kartu sejajar */
+.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
+@media(max-width:1024px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:720px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.pcard{display:flex!important;flex-direction:column!important;height:100%!important}
+.pcard .pbody{display:flex!important;flex-direction:column!important;flex:1!important}
+.pcard .pbody form{margin-top:auto!important;padding-top:10px!important}
+
