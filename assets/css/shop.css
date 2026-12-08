@@ -29,3 +29,4 @@
 .pcard .pbody{display:flex!important;flex-direction:column!important;flex:1!important}
 .pcard .pbody form{margin-top:auto!important;padding-top:10px!important}
 
+.pcard{overflow:hidden!important;background:#fff!important;border-radius:14px!important}.pcard .pimg{aspect-ratio:1/1!important;height:auto!important;overflow:hidden!important}.pcard .pimg img{width:100%!important;height:100%!important;object-fit:cover!important}
