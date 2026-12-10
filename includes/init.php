@@ -95,7 +95,7 @@ function page_foot(){
           "Serat Alam": "Natural Fiber", "Campuran": "Mixed Material",
           "Fiber Semen": "Fiber Cement", "Lainnya": "Others",
           "Semua Kategori": "All Categories", "Semua": "All", "Cari": "Search",
-          "Filter": "Filter", "Reset": "Reset", "Kode Pesanan": "Order Code",
+          "Filter": "Filter", "Reset": "Reset", "Kode Pesanan": "Order Code", "Capaian Produksi": "Production Output",
           "Cek Status": "Check Status", "Detail Produk": "Product Details",
           "Deskripsi": "Description", "Spesifikasi": "Specifications",
           "Ukuran": "Dimensions", "Stok": "Stock", "Asal Bahan": "Material Origin",

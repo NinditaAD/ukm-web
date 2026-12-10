@@ -8,9 +8,9 @@ $rows=$pdo->query("SELECT o.*,i.name iname FROM orders o JOIN items i ON i.id=o.
 $prods=$pdo->query("SELECT id,name FROM items WHERE item_type='finished_product'")->fetchAll();
 page_head('Pesanan','../',true); ?>
 <h1>Manajemen Pesanan</h1><p><a class="btn sm alt" href="export.php?type=orders">⬇ Ekspor CSV (Excel)</a></p>
-<div class="box tw"><table><tr><th>Kode</th><th>Pembeli</th><th>Produk</th><th>Tahap</th><th>Progres</th><th>Deadline</th></tr>
+<div class="box tw"><table><tr><th>Kode</th><th>Pembeli</th><th>Produk</th><th>Tahap</th><th>Capaian Produksi</th><th>Deadline</th></tr>
 <?php foreach($rows as $o){$p=min(100,round($o['completed_qty']/max(1,$o['target_qty'])*100));
-echo '<tr><td><a href="order_detail.php?id='.$o['id'].'">'.e($o['order_code']).'</a></td><td>'.e($o['buyer_name']).'<br><span class="muted">'.($o['market_type']==='export'?'Ekspor':'Domestik').' · '.e($o['destination']).'</span></td><td>'.e($o['iname']).'</td><td>'.STAGES[$o['current_stage']].'</td><td>'.$o['completed_qty'].'/'.$o['target_qty'].'<div class="bar2"><i style="width:'.$p.'%"></i></div></td><td>'.e($o['deadline']).'</td></tr>';}?></table></div>
+echo '<tr><td><a href="order_detail.php?id='.$o['id'].'">'.e($o['order_code']).'</a></td><td>'.e($o['buyer_name']).'<br><span class="muted">'.($o['market_type']==='export'?'Ekspor':'Domestik').' · '.e($o['destination']).'</span></td><td>'.e($o['iname']).'</td><td>'.STAGES[$o['current_stage']].'</td><td><b>'.$p.'%</b> <span class="muted">('.$o['completed_qty'].'/'.$o['target_qty'].')</span><div class="bar2"><i style="width:'.$p.'%"></i></div></td><td>'.e($o['deadline']).'</td></tr>';}?></table></div>
 <?php if($canEdit): ?><div class="box"><h2>Tambah Pesanan</h2><form class="f" method="post"><?=csrf_field()?>
 <div class="row"><div><label>Kode</label><input name="order_code" required placeholder="ORD-2026-003"></div><div><label>Pembeli</label><input name="buyer_name" required></div>
 <div><label>Pasar</label><select name="market_type"><option value="export">Ekspor</option><option value="domestic">Domestik</option></select></div><div><label>Tujuan</label><input name="destination" required></div></div>
