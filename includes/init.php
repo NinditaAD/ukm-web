@@ -66,7 +66,7 @@ function page_foot(){
   $lang = $_SESSION['lang'] ?? 'id';
   echo '</main><footer><div class="wrap">© '.date('Y').' '.SITE_NAME.' · Gamping, Sleman, Yogyakarta</div></footer>';
   if ($lang === 'en') {
-    echo '<style>.goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon,#goog-gt-tt{display:none!important}body{top:0!important}</style>
+    echo '<style>iframe.skiptranslate,.goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.goog-te-gadget-icon,#goog-gt-tt{display:none!important;visibility:hidden!important;height:0!important}html,body{top:0!important;margin-top:0!important;position:static!important}</style>
     <div id="google_translate_element" style="display:none"></div>
     <script>
       document.addEventListener("DOMContentLoaded", function() {
