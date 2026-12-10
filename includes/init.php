@@ -1,5 +1,7 @@
-﻿<?php
-session_start();
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/lang.php';
 require __DIR__.'/../config/db.php';
 const STAGES = ['production'=>'Produksi','finishing'=>'Finishing','packing'=>'Packing','ready_to_ship'=>'Siap Kirim','shipped'=>'Terkirim'];
