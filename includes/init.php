@@ -12,7 +12,7 @@ const ISTATUS = ['open'=>'Terbuka','in_progress'=>'Diproses','resolved'=>'Selesa
 function e($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
 function setting($k,$d=''){static $c=null;global $pdo;if($c===null){$c=[];try{foreach($pdo->query("SELECT k,v FROM site_settings") as $r)$c[$r['k']]=$r['v'];}catch(PDOException $e){}}return (($c[$k]??'')!=='')?$c[$k]:$d;}
 function wa_link($t=''){return 'https://wa.me/'.preg_replace('/\D/','',setting('wa_number',WA_NUMBER)).($t!==''?'?text='.rawurlencode($t):'');}
-function rupiah($n){return ($n===null||$n==='')?'Hubungi kami':'Rp '.number_format((float)$n,0,',','.');}
+function rupiah($n){return ($n===null||$n==='')?((($_SESSION['lang']??'id')==='en')?'Contact us':'Hubungi kami'):'Rp '.number_format((float)$n,0,',','.');}
 function csrf_field(){ if(empty($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(16)); return '<input type="hidden" name="csrf" value="'.$_SESSION['csrf'].'">';}
 function csrf_check(){ if($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['csrf']??'',$_POST['csrf']??'')) die('Token tidak valid, muat ulang halaman.');}
 function flash($m=null){ if($m!==null){$_SESSION['flash']=$m;return;} $f=$_SESSION['flash']??''; unset($_SESSION['flash']); return $f;}
@@ -21,9 +21,10 @@ function require_login(array $roles=[]){
   if($roles && !in_array($_SESSION['user']['role'],$roles,true)){http_response_code(403);die('Akses ditolak untuk peran Anda.');}
 }
 function stock_status($i){
-  if($i['condition_status']==='damaged')return ['Rusak','bad'];
-  if($i['stock_qty']<=$i['min_stock'])return ['Stok menipis','warn'];
-  return ['Tersedia','ok'];
+  $en = ($_SESSION['lang'] ?? 'id') === 'en';
+  if($i['condition_status']==='damaged')return [$en?'Damaged':'Rusak','bad'];
+  if($i['stock_qty']<=$i['min_stock'])return [$en?'Low stock':'Stok menipis','warn'];
+  return [$en?'In stock':'Tersedia','ok'];
 }
 function sync_status($pdo,$id){
   $pdo->prepare("UPDATE items SET condition_status = CASE WHEN condition_status='damaged' THEN 'damaged' WHEN stock_qty<=min_stock THEN 'low_stock' ELSE 'normal' END WHERE id=?")->execute([$id]);
@@ -67,18 +68,112 @@ function page_foot(){
   if ($lang === 'en') {
     echo '<script>
       document.addEventListener("DOMContentLoaded", function() {
-        const dict = {
-          "Beranda": "Home", "Katalog": "Catalog", "Lacak Pesanan": "Track Order",
-          "Kontak": "Contact", "Masuk": "Login", "Keranjang": "Cart",
-          "Pesanan Saya": "My Orders", "Keluar": "Logout", "Daftar sekarang": "Register now",
-          "Belum punya akun?": "Don\'t have an account?", "Masuk Akun": "Account Login",
-          "Masuk Akun Pembeli": "Customer Login", "Buat Pesanan": "Place Order",
-          "Tambah ke Keranjang": "Add to Cart", "Hubungi kami": "Contact us"
+        const exactDict = {
+          "Beranda": "Home",
+          "Katalog": "Catalog",
+          "Katalog Produk": "Product Catalog",
+          "Lacak Pesanan": "Track Order",
+          "Kontak": "Contact",
+          "Hubungi Kami": "Contact Us",
+          "Hubungi kami": "Contact us",
+          "Masuk": "Login",
+          "Masuk Akun": "Account Login",
+          "Keranjang": "Cart",
+          "Keranjang Belanja": "Shopping Cart",
+          "Pesanan Saya": "My Orders",
+          "Keluar": "Logout",
+          "Daftar": "Register",
+          "Daftar Akun": "Create Account",
+          "Daftar sekarang": "Register now",
+          "Belum punya akun?": "Don\'t have an account?",
+          "Sudah punya akun?": "Already have an account?",
+          "Belanja Sekarang →": "Shop Now →",
+          "Belanja Sekarang": "Shop Now",
+          "Lihat Semua Katalog": "View All Catalog",
+          "Lihat Semua": "View All",
+          "Produk Unggulan": "Featured Products",
+          "Produk Pilihan": "Featured Products",
+          "Kategori Material": "Material Categories",
+          "Tentang Kami": "About Us",
+          "Kontak & Pemesanan": "Contact & Ordering",
+          "Alamat Workshop": "Workshop Address",
+          "Tambah ke Keranjang": "Add to Cart",
+          "Buat Pesanan": "Place Order",
+          "Lanjut ke Checkout": "Proceed to Checkout",
+          "Tersedia": "In Stock",
+          "Stok menipis": "Low Stock",
+          "Rusak": "Damaged",
+          "Kayu": "Wood",
+          "Serat Alam": "Natural Fiber",
+          "Campuran": "Mixed Material",
+          "Fiber Semen": "Fiber Cement",
+          "Lainnya": "Others",
+          "Semua Kategori": "All Categories",
+          "Semua": "All",
+          "Cari": "Search",
+          "Filter": "Filter",
+          "Reset": "Reset",
+          "Kode Pesanan": "Order Code",
+          "Cek Status": "Check Status",
+          "Detail Produk": "Product Details",
+          "Deskripsi": "Description",
+          "Spesifikasi": "Specifications",
+          "Ukuran": "Dimensions",
+          "Stok": "Stock",
+          "Asal Bahan": "Material Origin",
+          "Kategori": "Category",
+          "Jumlah": "Quantity",
+          "Subtotal": "Subtotal",
+          "Total": "Total",
+          "Kembali ke Katalog": "Back to Catalog"
         };
-        document.querySelectorAll("a, button, h1, h2, h3, label, p, span").forEach(el => {
-          if (el.children.length === 0) {
-            const txt = el.textContent.trim();
-            if (dict[txt]) el.textContent = dict[txt];
+
+        const phrasePairs = [
+          ["Handmade dari Gamping, Sleman · Sejak 1998", "Handmade in Gamping, Sleman · Since 1998"],
+          ["Kerajinan Kayu & Serat Kelapa dari Sleman, Yogyakarta", "Wood & Coconut Fiber Handicrafts from Sleman, Yogyakarta"],
+          ["pengrajin sejak 1998 di Gamping, Sleman. Melayani pemesanan ekspor dan domestik.", "artisans since 1998 in Gamping, Sleman. Serving domestic and export orders."],
+          ["Melayani pemesanan ekspor dan domestik.", "Serving domestic and export orders."],
+          ["Ketik 5 karakter di atas", "Type the 5 characters above"],
+          ["Kode Keamanan (klik gambar untuk ganti kode)", "Security Code (click image to refresh)"],
+          ["Cari nama produk atau SKU...", "Search product name or SKU..."],
+          ["Masukkan kode pesanan Anda", "Enter your order code"]
+        ];
+
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+          const raw = node.nodeValue;
+          const trimmed = raw.trim();
+          if (!trimmed) continue;
+
+          if (exactDict[trimmed]) {
+            node.nodeValue = raw.replace(trimmed, exactDict[trimmed]);
+            continue;
+          }
+
+          let updated = raw;
+          for (const [idStr, enStr] of phrasePairs) {
+            if (updated.includes(idStr)) {
+              updated = updated.replace(idStr, enStr);
+            }
+          }
+          // Tangani judul hero yang terpotong baris (whitespace/newline)
+          const normalized = trimmed.replace(/\s+/g, " ");
+          for (const [idStr, enStr] of phrasePairs) {
+            if (normalized === idStr) {
+              updated = enStr;
+              break;
+            }
+          }
+          if (updated !== raw) node.nodeValue = updated;
+        }
+
+        document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+          const ph = el.getAttribute("placeholder");
+          for (const [idStr, enStr] of phrasePairs) {
+            if (ph && ph.includes(idStr)) {
+              el.setAttribute("placeholder", ph.replace(idStr, enStr));
+            }
           }
         });
       });
@@ -88,7 +183,12 @@ function page_foot(){
 }
 function card($it,$base=''){
   [$l,$c]=stock_status($it);
-  return '<a class="card" href="'.$base.'product.php?id='.$it['id'].'"><div class="img">'.photo_html($it,$base).'</div><div class="cb"><span class="tag">'.e(CATS[$it['material_category']]).'</span><h3>'.e($it['name']).'</h3><p class="muted">'.e($it['sku']).' · '.e($it['origin_region']).'</p><p><b>'.rupiah($it['price']).'</b> <span class="b '.$c.'">'.$l.'</span></p></div></a>';
+  $catLabel = CATS[$it['material_category']] ?? 'Lainnya';
+  if (($_SESSION['lang'] ?? 'id') === 'en') {
+    $enCats = ['Kayu'=>'Wood','Serat Alam'=>'Natural Fiber','Campuran'=>'Mixed','Lainnya'=>'Other','Fiber Semen'=>'Fiber Cement'];
+    $catLabel = $enCats[$catLabel] ?? $catLabel;
+  }
+  return '<a class="card" href="'.$base.'product.php?id='.$it['id'].'"><div class="img">'.photo_html($it,$base).'</div><div class="cb"><span class="tag">'.e($catLabel).'</span><h3>'.e($it['name']).'</h3><p class="muted">'.e($it['sku']).' · '.e($it['origin_region']).'</p><p><b>'.rupiah($it['price']).'</b> <span class="b '.$c.'">'.$l.'</span></p></div></a>';
 }
 
 require_once __DIR__.'/shop.php';
