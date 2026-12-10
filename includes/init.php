@@ -66,73 +66,51 @@ function page_foot(){
   $lang = $_SESSION['lang'] ?? 'id';
   echo '</main><footer><div class="wrap">© '.date('Y').' '.SITE_NAME.' · Gamping, Sleman, Yogyakarta</div></footer>';
   if ($lang === 'en') {
-    echo '<script>
+    echo '<style>.goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon,#goog-gt-tt{display:none!important}body{top:0!important}</style>
+    <div id="google_translate_element" style="display:none"></div>
+    <script>
       document.addEventListener("DOMContentLoaded", function() {
         const exactDict = {
-          "Beranda": "Home",
-          "Katalog": "Catalog",
-          "Katalog Produk": "Product Catalog",
-          "Lacak Pesanan": "Track Order",
-          "Kontak": "Contact",
-          "Hubungi Kami": "Contact Us",
-          "Hubungi kami": "Contact us",
-          "Masuk": "Login",
-          "Masuk Akun": "Account Login",
-          "Keranjang": "Cart",
-          "Keranjang Belanja": "Shopping Cart",
-          "Pesanan Saya": "My Orders",
-          "Keluar": "Logout",
-          "Daftar": "Register",
-          "Daftar Akun": "Create Account",
-          "Daftar sekarang": "Register now",
-          "Belum punya akun?": "Don\'t have an account?",
-          "Sudah punya akun?": "Already have an account?",
-          "Belanja Sekarang →": "Shop Now →",
-          "Belanja Sekarang": "Shop Now",
-          "Lihat Semua Katalog": "View All Catalog",
-          "Lihat Semua": "View All",
-          "Produk Unggulan": "Featured Products",
-          "Produk Pilihan": "Featured Products",
-          "Kategori Material": "Material Categories",
-          "Tentang Kami": "About Us",
-          "Kontak & Pemesanan": "Contact & Ordering",
-          "Alamat Workshop": "Workshop Address",
-          "Tambah ke Keranjang": "Add to Cart",
-          "Buat Pesanan": "Place Order",
-          "Lanjut ke Checkout": "Proceed to Checkout",
-          "Tersedia": "In Stock",
-          "Stok menipis": "Low Stock",
-          "Rusak": "Damaged",
-          "Kayu": "Wood",
-          "Serat Alam": "Natural Fiber",
-          "Campuran": "Mixed Material",
-          "Fiber Semen": "Fiber Cement",
-          "Lainnya": "Others",
-          "Semua Kategori": "All Categories",
-          "Semua": "All",
-          "Cari": "Search",
-          "Filter": "Filter",
-          "Reset": "Reset",
-          "Kode Pesanan": "Order Code",
-          "Cek Status": "Check Status",
-          "Detail Produk": "Product Details",
-          "Deskripsi": "Description",
-          "Spesifikasi": "Specifications",
-          "Ukuran": "Dimensions",
-          "Stok": "Stock",
-          "Asal Bahan": "Material Origin",
-          "Kategori": "Category",
-          "Jumlah": "Quantity",
-          "Subtotal": "Subtotal",
-          "Total": "Total",
-          "Kembali ke Katalog": "Back to Catalog"
+          "Beranda": "Home", "Katalog": "Catalog", "Katalog Produk": "Product Catalog",
+          "Lacak Pesanan": "Track Order", "Kontak": "Contact", "Hubungi Kami": "Contact Us",
+          "Hubungi kami": "Contact us", "Masuk": "Login", "Masuk Akun": "Account Login",
+          "Keranjang": "Cart", "Keranjang Belanja": "Shopping Cart",
+          "Pesanan Saya": "My Orders", "Keluar": "Logout", "Daftar": "Register",
+          "Daftar Akun": "Create Account", "Daftar sekarang": "Register now",
+          "Belum punya akun?": "Don\'t have an account?", "Sudah punya akun?": "Already have an account?",
+          "Belanja Sekarang →": "Shop Now →", "Belanja Sekarang": "Shop Now",
+          "Lihat Produk →": "View Products →", "Lihat Produk": "View Products",
+          "Tanya Sekarang →": "Inquire Now →", "Tanya Sekarang": "Inquire Now",
+          "Lihat Semua Katalog": "View All Catalog", "Lihat Semua": "View All",
+          "Produk Unggulan": "Featured Products", "Produk Pilihan": "Featured Products",
+          "Kategori Material": "Material Categories", "Pasar Internasional": "International Market",
+          "Siap Kirim untuk Ekspor": "Ready to Ship for Export",
+          "Grosir & Retail": "Wholesale & Retail",
+          "Untuk Hotel, Kafe & Interior": "For Hotels, Cafes & Interiors",
+          "Tentang Kami": "About Us", "Kontak & Pemesanan": "Contact & Ordering",
+          "Alamat Workshop": "Workshop Address", "Jam Operasional": "Operating Hours",
+          "Tambah ke Keranjang": "Add to Cart", "Buat Pesanan": "Place Order",
+          "Lanjut ke Checkout": "Proceed to Checkout", "Tersedia": "In Stock",
+          "Stok menipis": "Low Stock", "Rusak": "Damaged", "Kayu": "Wood",
+          "Serat Alam": "Natural Fiber", "Campuran": "Mixed Material",
+          "Fiber Semen": "Fiber Cement", "Lainnya": "Others",
+          "Semua Kategori": "All Categories", "Semua": "All", "Cari": "Search",
+          "Filter": "Filter", "Reset": "Reset", "Kode Pesanan": "Order Code",
+          "Cek Status": "Check Status", "Detail Produk": "Product Details",
+          "Deskripsi": "Description", "Spesifikasi": "Specifications",
+          "Ukuran": "Dimensions", "Stok": "Stock", "Asal Bahan": "Material Origin",
+          "Kategori": "Category", "Jumlah": "Quantity", "Subtotal": "Subtotal",
+          "Total": "Total", "Kembali ke Katalog": "Back to Catalog",
+          "Pesan via WhatsApp": "Order via WhatsApp", "Chat WhatsApp": "Chat on WhatsApp"
         };
 
         const phrasePairs = [
           ["Handmade dari Gamping, Sleman · Sejak 1998", "Handmade in Gamping, Sleman · Since 1998"],
           ["Kerajinan Kayu & Serat Kelapa dari Sleman, Yogyakarta", "Wood & Coconut Fiber Handicrafts from Sleman, Yogyakarta"],
           ["pengrajin sejak 1998 di Gamping, Sleman. Melayani pemesanan ekspor dan domestik.", "artisans since 1998 in Gamping, Sleman. Serving domestic and export orders."],
-          ["Melayani pemesanan ekspor dan domestik.", "Serving domestic and export orders."],
+          ["Berpengalaman mengirim ke Eropa dan Jepang dengan packing aman untuk kargo.", "Experienced in shipping to Europe and Japan with cargo-safe packaging."],
+          ["Dekorasi bahan alami untuk kebutuhan usaha maupun rumah, bisa dipesan langsung.", "Natural material decorations for commercial spaces or homes, available for direct order."],
+          ["Karya Alam, Dibuat dengan Hati", "Nature\'s Craft, Made with Heart"],
           ["Ketik 5 karakter di atas", "Type the 5 characters above"],
           ["Kode Keamanan (klik gambar untuk ganti kode)", "Security Code (click image to refresh)"],
           ["Cari nama produk atau SKU...", "Search product name or SKU..."],
@@ -151,13 +129,18 @@ function page_foot(){
             continue;
           }
 
+          // Terjemahkan pola angka dinamis seperti "499 Produk" -> "499 Products"
+          if (/^\d+\s+Produk$/i.test(trimmed)) {
+            node.nodeValue = raw.replace(/Produk/i, "Products");
+            continue;
+          }
+
           let updated = raw;
           for (const [idStr, enStr] of phrasePairs) {
             if (updated.includes(idStr)) {
               updated = updated.replace(idStr, enStr);
             }
           }
-          // Tangani judul hero yang terpotong baris (whitespace/newline)
           const normalized = trimmed.replace(/\s+/g, " ");
           for (const [idStr, enStr] of phrasePairs) {
             if (normalized === idStr) {
@@ -167,17 +150,17 @@ function page_foot(){
           }
           if (updated !== raw) node.nodeValue = updated;
         }
-
-        document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
-          const ph = el.getAttribute("placeholder");
-          for (const [idStr, enStr] of phrasePairs) {
-            if (ph && ph.includes(idStr)) {
-              el.setAttribute("placeholder", ph.replace(idStr, enStr));
-            }
-          }
-        });
       });
-    </script>';
+
+      // Fallback otomatis untuk paragraf database (deskripsi produk & profil)
+      document.cookie = "googtrans=/id/en; path=/";
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({pageLanguage: "id", includedLanguages: "en", autoDisplay: false}, "google_translate_element");
+      }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>';
+  } else {
+    echo '<script>document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";</script>';
   }
   echo '</body></html>';
 }
