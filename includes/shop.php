@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 function shop_base(){return basename(dirname($_SERVER['SCRIPT_FILENAME']??''))==='admin'?'../':'';}
 function cust(){return $_SESSION['cust']??null;}
 function cart_count(){return array_sum($_SESSION['cart']??[]);}
