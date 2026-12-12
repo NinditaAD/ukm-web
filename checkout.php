@@ -12,7 +12,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){csrf_check();
  elseif(!in_array($v['market'],['domestic','export'],true))$err='Jenis pasar tidak valid.';
  elseif(!$dl||$dl->format('Y-m-d')!==$v['deadline']||$v['deadline']<date('Y-m-d'))$err='Tanggal kebutuhan tidak valid.';
  else{
-  foreach($lines as $l)if($l['item']['condition_status']==='damaged'){$err='Ada produk yang sedang tidak tersedia. Hapus dari keranjang.';}
+  foreach($lines as $l){
+   if($l['item']['condition_status']==='damaged'){$err='Ada produk yang sedang tidak tersedia. Hapus dari keranjang.';}
+   elseif((int)$l['item']['stock_qty']<$l['qty']){$err='Stok "'.$l['item']['name'].'" tidak mencukupi (sisa: '.(int)$l['item']['stock_qty'].').';}
+  }
   if(!$err){
    $first=$lines[0]['item'];$qty=array_sum(array_column($lines,'qty'));$addr="Penerima: ".$v['recipient']."\n".$v['address'];
    try{
@@ -25,7 +28,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){csrf_check();
      catch(PDOException $e){$pdo->exec('ROLLBACK TO SAVEPOINT sp_order');if($e->getCode()!=='23505')throw $e;}
     }
     if(!$oid)throw new RuntimeException('kode pesanan');
-    foreach($lines as $l)$pdo->prepare("INSERT INTO order_items (order_id,item_id,qty,unit_price) VALUES (?,?,?,?)")->execute([$oid,$l['item']['id'],$l['qty'],$l['item']['price']]);
+    foreach($lines as $l){
+     $pdo->prepare("INSERT INTO order_items (order_id,item_id,qty,unit_price) VALUES (?,?,?,?)")->execute([$oid,$l['item']['id'],$l['qty'],$l['item']['price']]);
+     $pdo->prepare("UPDATE items SET stock_qty = GREATEST(0, stock_qty - ?) WHERE id = ?")->execute([$l['qty'],$l['item']['id']]);
+    }
     $pdo->prepare("INSERT INTO order_stage_logs (order_id,stage,processed_qty,notes,updated_by) VALUES (?,?,?,?,NULL)")->execute([$oid,'production',0,'Pesanan diterima dari web, menunggu konfirmasi admin']);
     $pdo->prepare("UPDATE customers SET phone=?,address=? WHERE id=?")->execute([$v['phone'],$v['address'],$cu['id']]);
     $pdo->commit();$_SESSION['cart']=[];
@@ -47,6 +53,6 @@ page_head('Checkout'); ?>
 <div class="panel"><h3 style="margin-top:0">Pesanan Anda</h3>
 <?php foreach($lines as $l)echo '<div class="sum-row"><span>'.e($l['item']['name']).' × '.$l['qty'].'</span><span>'.rupiah($l['sub']).'</span></div>';?>
 <div class="sum-row total"><span>Total</span><span><?=rupiah($total)?></span></div>
-<p class="muted">Pembayaran tidak dilakukan di web. Admin akan menghubungi Anda untuk konfirmasi harga final, pembayaran, dan pengiriman.</p>
+<p class="muted">Pembayaran dilakukan setelah pesanan dibuat melalui halaman Pesanan Saya (mendukung Transfer Bank &amp; Wise untuk Ekspor).</p>
 <a href="cart.php">← Kembali ke keranjang</a></div></div></div>
 <?php page_foot();

@@ -17,3 +17,4 @@ if(!$ord)echo '<tr><td colspan=5>Tidak ada pesanan aktif.</td></tr>';?></table><
 <div class="box"><h2>🛠️ Kendala Operasional</h2><div class="tw"><table><tr><th>Jenis</th><th>Tingkat</th><th>Deskripsi</th><th>Status</th></tr>
 <?php foreach($iss as $x)echo '<tr><td>'.ISSUE_TYPES[$x['issue_type']].'<br><span class="muted">'.e($x['order_code']??'').' '.e($x['iname']??'').'</span></td><td><span class="b '.($x['severity']==='high'?'bad':($x['severity']==='medium'?'warn':'ok')).'">'.SEV[$x['severity']].'</span></td><td>'.e($x['description']).'</td><td>'.ISTATUS[$x['status']].'</td></tr>'; if(!$iss)echo '<tr><td colspan=4>Tidak ada kendala.</td></tr>';?></table></div></div>
 <?php page_foot();
+

@@ -1,4 +1,8 @@
-<?php
+php
+/* Modul toko: akun pembeli, keranjang, checkout.
+   Dimuat dari BARIS TERAKHIR includes/init.php. Modul ini otomatis menyisipkan
+   shop.css, link Keranjang/Akun di menu, dan fallback foto produk, sehingga
+   file lama (index, catalog, admin, dll.) tidak perlu dibongkar. */
 function shop_base(){return basename(dirname($_SERVER['SCRIPT_FILENAME']??''))==='admin'?'../':'';}
 function cust(){return $_SESSION['cust']??null;}
 function cart_count(){return array_sum($_SESSION['cart']??[]);}
@@ -19,7 +23,7 @@ function cart_lines($pdo){
     if($sub===null)$unp=true;else $total+=$sub;
     $lines[]=['item'=>$it,'qty'=>$q,'sub'=>$sub];
   }
-  $keep=[];foreach($lines as $l)$keep[$l['item']['id']]=$l['qty'];$_SESSION['cart']=$keep;
+  $keep=[];foreach($lines as $l)$keep[$l['item']['id']]=$l['qty'];$_SESSION['cart']=$keep; // buang produk yang sudah dihapus
   return [$lines,$total,$unp];
 }
 function shop_card($it){
@@ -34,6 +38,7 @@ function shop_inject($html){
     $c=cust();$n=cart_count();
     $links='<a href="cart.php">🛒 '.e(t('nav_cart')).($n?' <span class="cart-badge">'.$n.'</span>':'').'</a>';
     $links.=$c?'<a href="my_orders.php">'.e(t('nav_orders')).'</a><a href="customer_logout.php">'.e(t('nav_logout')).' ('.htmlspecialchars(explode(' ',$c['name'])[0],ENT_QUOTES,'UTF-8').')</a>':'';
+    // Tambahkan tombol switcher ID | EN tepat di samping Keranjang / Akun
     if (function_exists('lang_switcher_html')) {
       $links .= lang_switcher_html();
     }
