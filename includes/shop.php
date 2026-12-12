@@ -1,4 +1,4 @@
-php
+<?php
 /* Modul toko: akun pembeli, keranjang, checkout.
    Dimuat dari BARIS TERAKHIR includes/init.php. Modul ini otomatis menyisipkan
    shop.css, link Keranjang/Akun di menu, dan fallback foto produk, sehingga
