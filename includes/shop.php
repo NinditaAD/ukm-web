@@ -28,7 +28,7 @@ function cart_lines($pdo){
 }
 function shop_card($it){
   [$l,$c]=stock_status($it);$bad=$it['condition_status']==='damaged';
-  return '<div class="pcard"><a class="pimg img" href="product.php?id='.$it['id'].'">'.photo_html($it,'').'<span class="b '.$c.' pbadge">'.$l.'</span></a><div class="pbody"><span class="tag">'.e(CATS[$it['material_category']] ?? 'Fiber Semen').'</span><a class="pname" href="product.php?id='.$it['id'].'">'.e($it['name']).'</a><div class="pprice">'.rupiah($it['price']).'</div><form method="post" action="cart.php">'.csrf_field().'<input type="hidden" name="action" value="add"><input type="hidden" name="item_id" value="'.$it['id'].'"><input type="hidden" name="qty" value="1"><button class="btn sm padd"'.($bad?' disabled':'').'>🛒 '.e(t('nav_cart') === 'Cart' ? 'Add to Cart' : 'Tambah ke Keranjang').'</button></form></div></div>';
+  return '<div class="pcard"><a class="pimg img" href="product.php?id='.$it['id'].'">'.photo_html($it,'').'<span class="b '.$c.' pbadge">'.$l.'</span></a><div class="pbody"><span class="tag">'.e(CATS[$it['material_category']] ?? 'Fiber Semen').'</span><a class="pname" href="product.php?id='.$it['id'].'">'.e($it['name']).'</a><div class="pprice">'.rupiah($it['price']).'</div><form method="post" action="cart.php">'.csrf_field().'<input type="hidden" name="action" value="add"><input type="hidden" name="item_id" value="'.$it['id'].'"><input type="hidden" name="qty" value="1"><button class="btn sm padd"'.($bad?' disabled':'').'>ðŸ›’ '.e(t('nav_cart') === 'Cart' ? 'Add to Cart' : 'Tambah ke Keranjang').'</button></form></div></div>';
 }
 function shop_inject($html){
   if(stripos($html,'</head>')===false)return $html;
@@ -36,7 +36,7 @@ function shop_inject($html){
   $html=preg_replace_callback('#</head>#i',fn()=>'<link rel="stylesheet" href="'.$b.'assets/css/shop.css"></head>',$html,1);
   if($b===''){
     $c=cust();$n=cart_count();
-    $links='<a href="cart.php">🛒 '.e(t('nav_cart')).($n?' <span class="cart-badge">'.$n.'</span>':'').'</a>';
+    $links='<a href="cart.php">ðŸ›’ '.e(t('nav_cart')).($n?' <span class="cart-badge">'.$n.'</span>':'').'</a>';
     $links.=$c?'<a href="my_orders.php">'.e(t('nav_orders')).'</a><a href="customer_logout.php">'.e(t('nav_logout')).' ('.htmlspecialchars(explode(' ',$c['name'])[0],ENT_QUOTES,'UTF-8').')</a>':'';
     // Tambahkan tombol switcher ID | EN tepat di samping Keranjang / Akun
     if (function_exists('lang_switcher_html')) {
@@ -52,7 +52,7 @@ function shop_inject($html){
   }
   $html=preg_replace_callback('#</nav>#i',fn()=>$links.'</nav>',$html,1);
   $js=<<<'JS'
-<script>(function(){function fix(i){var d=document.createElement('div');d.className='ph';d.textContent='🥥';i.replaceWith(d);}
+<script>(function(){function fix(i){var d=document.createElement('div');d.className='ph';d.textContent='ðŸ¥¥';i.replaceWith(d);}
 document.querySelectorAll('.img img,.hero-frame img,.cl-img img').forEach(function(i){if(i.complete&&i.naturalWidth===0)fix(i);else i.addEventListener('error',function(){fix(i);});});})();</script>
 JS;
   return preg_replace_callback('#</body>#i',fn()=>$js.'</body>',$html,1);

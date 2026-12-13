@@ -1,4 +1,4 @@
-﻿<?php require 'includes/init.php';
+<?php require 'includes/init.php';
 $heroTitle=setting('hero_title','Kerajinan Kayu & Serat Kelapa dari Sleman, Yogyakarta');
 $heroSub=setting('hero_subtitle','Kelapa Aren Handy Craft mengolah kayu, serat alam, dan tempurung kelapa menjadi dekorasi dan kerajinan buatan tangan untuk pasar domestik dan ekspor.');
 $aboutText=setting('about_text','Kami mengolah kayu, serat alam, dan tempurung kelapa menjadi produk kerajinan buatan tangan, dikelola Ibu Icha bersama pengrajin lokal Kasongan dan sekitarnya.');
